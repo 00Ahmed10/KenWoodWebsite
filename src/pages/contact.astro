@@ -1,0 +1,13 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { business, displayedName, canCall, canWhatsApp, callHref, whatsappHref } from '../data/business';
+---
+<MainLayout title={`اتصل بنا وموقع المركز | ${displayedName}`} description="تعرّف على موقع مركز صيانة الأجهزة في تبوك، واحصل على اتجاهات جوجل، واستعرض معلومات الهاتف وساعات العمل بعد اعتمادها." breadcrumbs={[{name:'الرئيسية',path:'/'},{name:'اتصل بنا',path:'/contact/'}]}>
+  <section class="page-banner section"><div class="container"><nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>اتصل بنا</span></nav><span class="overline">التواصل والموقع</span><h1>يسعدنا <em>تواصلك</em></h1><p>راجع بيانات المركز، وتأكد من نوع الخدمة وساعات استقبال الأجهزة قبل الزيارة.</p></div></section>
+  <section class="section"><div class="container contact-grid">
+    <div class="contact-info-card"><span class="contact-symbol">☎</span><h2>الهاتف</h2>{canCall ? <><a class="contact-value" href={callHref} data-cta="call" data-placement="contact">{business.phone.display}</a><small>اضغط للاتصال بالمركز</small></> : <><p class="pending-value">رقم الاتصال قيد التأكيد</p><small>يوجد رقم منشور في الأدلة، لكنه لا يُفعّل حتى يراجعه صاحب المركز.</small></>}</div>
+    <div class="contact-info-card"><span class="contact-symbol">◎</span><h2>واتساب</h2>{canWhatsApp ? <><a class="contact-value" href={whatsappHref} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-placement="contact">ابدأ محادثة واتساب ←</a><small>سيتم فتح تطبيق واتساب أو المتصفح.</small></> : <><p class="pending-value">الرقم غير مؤكد</p><small>سيتاح زر المحادثة فور التحقق من رقم الواتساب.</small></>}</div>
+    <div class="contact-info-card"><span class="contact-symbol">⌖</span><h2>الموقع</h2><p class="contact-value">{business.addressVerified ? business.address : 'تبوك، المملكة العربية السعودية'}</p><a href={business.mapsUrl} class="text-link" target="_blank" rel="noopener noreferrer" data-cta="directions" data-placement="contact">اتجاهات خرائط جوجل <span aria-hidden="true">↗</span></a></div>
+  </div></section>
+  <section class="section contact-hours"><div class="container narrow-content"><div class="notice-card"><h2>ساعات العمل</h2>{business.hoursVerified && business.hours.length ? <ul class="hours-list">{business.hours.map((item)=><li><strong>{item.day}</strong><span>{item.opens} – {item.closes}</span></li>)}</ul> : <p>ساعات العمل قيد التأكيد؛ رُصدت اختلافات بين بعض الأدلة العامة. يرجى التحقق قبل الزيارة.</p>}<div class="divider-line"></div><p>خريطة جوجل تفتح في نافذة جديدة. لا نحتاج إلى مفتاح Google Maps API لعرض رابط الاتجاهات.</p></div></div></section>
+</MainLayout>

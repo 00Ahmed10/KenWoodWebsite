@@ -1,0 +1,8 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { business, displayedName } from '../data/business';
+---
+<MainLayout title={`مناطق الخدمة في تبوك | ${displayedName}`} description="معلومات عن موقع مركز صيانة الأجهزة في تبوك، مع توضيح نطاق تقديم الخدمات بعد اعتماد تفاصيل المركز." breadcrumbs={[{name:'الرئيسية',path:'/'},{name:'مناطق الخدمة',path:'/service-areas/'}]} noindex={!business.serviceAreasVerified}>
+  <section class="page-banner section"><div class="container"><nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>مناطق الخدمة</span></nav><span class="overline">التغطية الجغرافية</span><h1>موقعنا في <em>تبوك</em></h1><p>يشير رابط الخرائط إلى مركز موجود في تبوك. نطاق استقبال الأجهزة وخدمة الأحياء والزيارات المنزلية يحتاج إلى تأكيد مباشر من صاحب المركز.</p></div></section>
+  <section class="section"><div class="container narrow-content"><div class="notice-card"><h2>هل يقدم المركز الخدمة في حيك؟</h2><p>لن ننشر قائمة أحياء أو وعودًا بالزيارات المنزلية من دون تحقق. استفسر عن إمكانية استقبال الجهاز أو تقديم الخدمة في موقعك.</p><a class="button button-primary" href={business.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="directions" data-placement="service-areas">افتح موقع المركز على الخرائط ↗</a></div></div></section>
+</MainLayout>

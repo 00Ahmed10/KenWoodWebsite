@@ -1,0 +1,31 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import ContactActions from '../../components/ContactActions.astro';
+import ServiceIcon from '../../components/ServiceIcon.astro';
+import { services, type Service } from '../../data/services';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+interface Props { service: Service }
+const { service } = Astro.props;
+const breadcrumbs = [
+  { name: 'الرئيسية', path: '/' },
+  { name: 'الخدمات', path: '/services/' },
+  { name: service.shortTitle, path: `/services/${service.slug}/` },
+];
+---
+<MainLayout title={service.seoTitle} description={service.metaDescription} noindex={!service.approved} breadcrumbs={breadcrumbs}>
+  <section class="page-banner service-banner section">
+    <div class="container service-heading-grid">
+      <div><nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/services/">الخدمات</a><span aria-hidden="true">/</span><span>{service.shortTitle}</span></nav><span class="overline">الاستفسار عن صيانة الأجهزة</span><h1>{service.title}</h1><p>{service.intro}</p><ContactActions placement={`service-${service.slug}`} /></div>
+      <div class="service-heading-icon"><ServiceIcon icon={service.icon} size={170}/></div>
+    </div>
+  </section>
+  <section class="section service-detail"><div class="container detail-grid">
+    <div><span class="overline">معلومات مفيدة</span><h2>أمثلة على الأعطال التي يمكنك <span>وصفها عند الاستفسار</span></h2><p>الأعراض التالية عامة ولا تمثل تشخيصًا للجهاز أو تأكيدًا بأن المركز يعالج كل عطل.</p><ul class="symptom-list">{service.symptoms.map((item) => <li><span aria-hidden="true">✓</span>{item}</li>)}</ul></div>
+    <aside class="detail-side"><span class="overline">قبل التواصل</span><h3>حضّر هذه التفاصيل</h3><ol><li>اسم الجهاز وماركته.</li><li>الموديل إن كان ظاهرًا على الملصق.</li><li>شرح مختصر للمشكلة.</li><li>السؤال عن مواعيد الاستقبال.</li></ol><a href="/contact/" class="text-link">بيانات المركز والاتجاهات <span aria-hidden="true">←</span></a></aside>
+  </div></section>
+  <section class="section faq-section"><div class="container faq-container"><span class="overline">أسئلة شائعة</span><h2>إجابات سريعة</h2>{service.questions.map((item) => <details class="faq-item"><summary>{item.question}<span aria-hidden="true">＋</span></summary><p>{item.answer}</p></details>)}</div></section>
+  <section class="section bottom-cta-section"><div class="container bottom-cta"><h2>ابدأ باستفسار واضح</h2><p>تأكد من توفر خدمة جهازك لدى المركز قبل الزيارة.</p><ContactActions placement={`service-bottom-${service.slug}`} /></div></section>
+</MainLayout>

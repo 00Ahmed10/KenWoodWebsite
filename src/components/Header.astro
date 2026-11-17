@@ -1,0 +1,32 @@
+---
+import { displayedName, canCall, callHref } from '../data/business';
+const path = Astro.url.pathname;
+const links = [
+  { label: 'الرئيسية', href: '/' },
+  { label: 'الخدمات', href: '/services/' },
+  { label: 'من نحن', href: '/about/' },
+  { label: 'مناطق الخدمة', href: '/service-areas/' },
+  { label: 'اتصل بنا', href: '/contact/' },
+];
+const active = (href: string) => href === '/' ? path === '/' : path.startsWith(href);
+---
+<header class="site-header">
+  <div class="container nav-shell">
+    <a class="brand" href="/" aria-label="العودة للصفحة الرئيسية">
+      <span class="brand-symbol" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 27 27" fill="none"><path d="M18 5.5a6 6 0 0 0-7.5 7.5L4.8 18.7a2 2 0 0 0 2.8 2.8l5.7-5.7A6 6 0 0 0 21 8.5l-3.8 3.2-2.2-2.2L18 5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg></span>
+      <span class="brand-copy"><strong>{displayedName}</strong><small>خدمة محلية في تبوك</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="القائمة الرئيسية">
+      {links.map((item) => <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>)}
+    </nav>
+    <a class="nav-cta" href={canCall ? callHref : '/contact/'} data-cta={canCall ? 'call' : 'contact'} data-placement="header">
+      {canCall ? 'اتصل الآن' : 'بيانات التواصل'} <span aria-hidden="true">↗</span>
+    </a>
+    <details class="mobile-menu">
+      <summary aria-label="فتح القائمة"><span></span><span></span><span></span></summary>
+      <nav aria-label="قائمة الهاتف">
+        {links.map((item) => <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>)}
+      </nav>
+    </details>
+  </div>
+</header>

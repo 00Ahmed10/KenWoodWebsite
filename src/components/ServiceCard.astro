@@ -1,0 +1,16 @@
+---
+import type { Service } from '../data/services';
+import { servicePath } from '../data/services';
+import ServiceIcon from './ServiceIcon.astro';
+interface Props { service: Service; index?: number }
+const { service, index = 0 } = Astro.props;
+---
+<a class="service-card" href={servicePath(service.slug)} aria-label={`تفاصيل ${service.shortTitle}`}>
+  <span class:list={['service-card-art', `art-${index % 3}`]}><ServiceIcon icon={service.icon} /></span>
+  <span class="service-card-content">
+    <span class="service-tag">خدمات الأجهزة المنزلية</span>
+    <strong>{service.shortTitle}</strong>
+    <span>{service.excerpt}</span>
+    <span class="service-card-link">استكشف التفاصيل <span aria-hidden="true">←</span></span>
+  </span>
+</a>

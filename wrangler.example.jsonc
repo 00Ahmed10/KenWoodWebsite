@@ -1,0 +1,9 @@
+{
+  // Optional: Cloudflare Workers static assets deployment (NOT required for Pages).
+  // Copy to wrangler.jsonc and update compatibility_date for your deploy day.
+  "name": "kenwoodwebsite-static",
+  "compatibility_date": "2026-11-17",
+  "assets": {
+    "directory": "./dist"
+  }
+}

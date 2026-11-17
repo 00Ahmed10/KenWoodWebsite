@@ -1,0 +1,9 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import ContactActions from '../components/ContactActions.astro';
+import { displayedName, business } from '../data/business';
+---
+<MainLayout title={`من نحن | ${displayedName}`} description="تعرف على المعلومات المتاحة عن مركز صيانة الأجهزة في تبوك، وطريقة عرض الخدمات ووسائل الوصول إلى المركز." breadcrumbs={[{name:'الرئيسية',path:'/'},{name:'من نحن',path:'/about/'}]}>
+  <section class="page-banner section"><div class="container"><nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>من نحن</span></nav><span class="overline">التعرف على المركز</span><h1>تفاصيل أوضح، <em>وتواصل أسهل.</em></h1><p>هذه الصفحة مخصصة لتقديم معلومات دقيقة عن المركز في {business.city}. ستضاف نبذة الخبرة والفريق والتجهيزات بعد توثيقها من صاحب النشاط.</p></div></section>
+  <section class="section"><div class="container about-layout"><div class="about-abstract"><span>◈</span><p>الجودة تبدأ من المعلومات الدقيقة</p></div><div class="about-copy"><span class="overline">فلسفة الموقع</span><h2>نوضح ما يحتاجه العميل قبل التواصل</h2><p>هدف هذا الموقع توفير صفحات مخصصة لفئات الأجهزة، وبيانات تواصل صحيحة، ورابط مباشر للوصول إلى المركز عبر خرائط جوجل.</p><p>لا نستخدم شهادات عملاء أو أرقام إنجازات أو ادعاءات اعتماد لم يتم التحقق منها. ستُستكمل نبذة المركز وطاقم العمل حال توافر معلومات موثقة.</p><ContactActions placement="about" /></div></div></section>
+</MainLayout>

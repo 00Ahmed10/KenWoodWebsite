@@ -1,0 +1,29 @@
+{
+  "workingName": "مركز صيانة كينوود - براون",
+  "publicName": "مركز صيانة الأجهزة في تبوك",
+  "nameVerified": false,
+  "city": "تبوك",
+  "region": "منطقة تبوك",
+  "countryCode": "SA",
+  "address": "المنشية القديمة، تبوك، المملكة العربية السعودية",
+  "addressVerified": false,
+  "phone": {
+    "display": "059 888 3393",
+    "e164": "+966598883393",
+    "verified": false
+  },
+  "whatsapp": {
+    "digits": "",
+    "verified": false
+  },
+  "mapsUrl": "https://maps.app.goo.gl/k9bZ8styZQuhE2QD7",
+  "mapVerified": false,
+  "hours": [],
+  "hoursVerified": false,
+  "businessApproval": false,
+  "brandAuthorizationConfirmed": false,
+  "serviceAreas": [
+    "تبوك"
+  ],
+  "serviceAreasVerified": false
+}

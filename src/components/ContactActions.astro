@@ -1,0 +1,17 @@
+---
+import { canCall, canWhatsApp, callHref, whatsappHref } from '../data/business';
+interface Props { placement?: string; compact?: boolean }
+const { placement = 'page', compact = false } = Astro.props;
+---
+<div class:list={['contact-actions', compact && 'compact']}>
+  {canWhatsApp ? (
+    <a class="button button-primary" href={whatsappHref} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-placement={placement}>
+      <span class="dot" aria-hidden="true"></span>تواصل عبر واتساب <span aria-hidden="true">←</span>
+    </a>
+  ) : (
+    <a class="button button-primary" href="/contact/" data-cta="contact" data-placement={placement}>
+      معلومات التواصل <span aria-hidden="true">←</span>
+    </a>
+  )}
+  {canCall && <a class="button button-outline" href={callHref} data-cta="call" data-placement={placement}>اتصل الآن <span aria-hidden="true">↗</span></a>}
+</div>

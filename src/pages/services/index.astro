@@ -1,0 +1,10 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { services } from '../../data/services';
+import { displayedName } from '../../data/business';
+---
+<MainLayout title={`خدمات صيانة الأجهزة في تبوك | ${displayedName}`} description="تعرّف على فئات صيانة الأجهزة في تبوك، بما في ذلك الخلاطات والعجانات وماكينات القهوة، مع التأكد من توافر الخدمات قبل الزيارة." breadcrumbs={[{name:'الرئيسية',path:'/'},{name:'الخدمات',path:'/services/'}]}>
+  <section class="page-banner section"><div class="container"><nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>الخدمات</span></nav><span class="overline">دليل الخدمات</span><h1>خدمات صيانة <em>الأجهزة المنزلية</em></h1><p>اختر الفئة المناسبة لجهازك لمعرفة المعلومات التي تفيدك عند الاستفسار. القائمة الحالية مسودة، وتحتاج تأكيد المركز لكل خدمة.</p></div></section>
+  <section class="section section-services"><div class="container"><div class="services-grid">{services.map((service, index) => <ServiceCard service={service} index={index} />)}</div><div class="notice-card"><strong>ملاحظة قبل الزيارة</strong><p>أسماء الأجهزة والأعطال المذكورة أمثلة استرشادية. يرجى التأكد من الخدمات والطرازات التي يستقبلها المركز قبل الاعتماد عليها.</p></div></div></section>
+</MainLayout>

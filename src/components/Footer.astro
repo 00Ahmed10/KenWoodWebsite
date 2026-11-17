@@ -1,0 +1,27 @@
+---
+import { business, displayedName, canCall, callHref } from '../data/business';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-main">
+      <div class="footer-mark">◈</div>
+      <h2>{displayedName}</h2>
+      <p>معلومات عن خدمات صيانة الأجهزة المنزلية في {business.city}، مع طرق واضحة للاستفسار والوصول إلى الموقع.</p>
+    </div>
+    <div>
+      <h3>استكشف الموقع</h3>
+      <a href="/services/">الخدمات</a>
+      <a href="/about/">من نحن</a>
+      <a href="/service-areas/">مناطق الخدمة</a>
+    </div>
+    <div>
+      <h3>روابط مفيدة</h3>
+      <a href="/contact/">التواصل والعنوان</a>
+      <a href={business.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="directions" data-placement="footer">الانتقال إلى خرائط جوجل</a>
+      {canCall && <a href={callHref} data-cta="call" data-placement="footer">{business.phone.display}</a>}
+      <a href="/privacy/">سياسة الخصوصية</a>
+    </div>
+  </div>
+  <div class="container footer-bottom"><span>© {year} {displayedName}. جميع الحقوق محفوظة.</span><span>المعلومات والخدمات خاضعة لتأكيد المركز.</span></div>
+</footer>

@@ -1,0 +1,62 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import HeroArt from '../components/HeroArt.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ContactActions from '../components/ContactActions.astro';
+import { services } from '../data/services';
+import { business, displayedName } from '../data/business';
+---
+<MainLayout title={`صيانة الأجهزة المنزلية في تبوك | ${displayedName}`} description="تعرّف على خدمات صيانة الأجهزة المنزلية في تبوك، وصفحات الصيانة ومعلومات موقع المركز وطرق الاستفسار والتواصل.">
+  <section class="hero section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> مركز صيانة أجهزة منزلية في تبوك</div>
+        <h1>أجهزتك تستحق <em>عناية أدق.</em><br />وتواصلك يستحق أن يكون أسهل.</h1>
+        <p class="hero-description">كل المعلومات التي تحتاجها للاستفسار عن صيانة جهازك في مكان واحد: خدمات واضحة، بيانات تواصل مباشرة بعد اعتمادها، وموقع يسهل الوصول إليه.</p>
+        <ContactActions placement="hero" />
+        <div class="hero-meta"><span><b>01</b> خدمات محددة لكل نوع جهاز</span><span><b>02</b> عنوان واضح في تبوك</span></div>
+      </div>
+      <HeroArt />
+    </div>
+  </section>
+
+  <section class="intro-strip" aria-label="مزايا تصفح الموقع">
+    <div class="container strip-grid">
+      <div><span class="strip-icon">✧</span><div><strong>خدمات مرتبة</strong><small>اعرف تفاصيل كل فئة من الأجهزة</small></div></div>
+      <div><span class="strip-icon">⌁</span><div><strong>خطوات بسيطة</strong><small>حدد جهازك واستفسر عن الخدمة</small></div></div>
+      <div><span class="strip-icon">◎</span><div><strong>موقع معلوم</strong><small>اتجاهات واضحة إلى المركز</small></div></div>
+    </div>
+  </section>
+
+  <section class="section section-services" id="services">
+    <div class="container">
+      <div class="section-top">
+        <div><span class="overline">خدمات الصيانة</span><h2>اختر نوع <span>جهازك</span></h2><p>صفحات تعريفية أولية لفئات الصيانة المقترحة. يتم اعتماد القائمة النهائية من صاحب المركز قبل الإطلاق.</p></div>
+        <a class="text-link" href="/services/">استعرض جميع الخدمات <span aria-hidden="true">←</span></a>
+      </div>
+      <div class="services-grid">
+        {services.map((service, index) => <ServiceCard service={service} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section steps-section">
+    <div class="container steps-grid">
+      <div class="steps-lead"><span class="overline">ببساطة ووضوح</span><h2>كيف تبدأ الاستفسار <span>عن الصيانة؟</span></h2><p>مش لازم تعرف سبب العطل بالتحديد. يكفي تجهيز بعض المعلومات عن جهازك لبدء استفسار واضح.</p><a href="/contact/" class="text-link">اطّلع على وسائل التواصل <span aria-hidden="true">←</span></a></div>
+      <ol class="steps-list">
+        <li><span>01</span><div><h3>حدّد الجهاز</h3><p>جهّز اسم الجهاز والماركة والموديل إن أمكن.</p></div></li>
+        <li><span>02</span><div><h3>صف المشكلة</h3><p>دوّن العطل أو السلوك غير المعتاد، من غير محاولة تفكيك الجهاز.</p></div></li>
+        <li><span>03</span><div><h3>تواصل قبل الزيارة</h3><p>تأكد من توفر الخدمة ومواعيد استقبال الجهاز.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section location-section">
+    <div class="container location-box">
+      <div class="location-copy"><span class="overline light">العنوان والاتجاهات</span><h2>قريب منك في <span>تبوك</span></h2><p>{business.addressVerified ? business.address : 'المركز مُدرج في تبوك. تفاصيل العنوان النهائية قيد التحقق مع صاحب النشاط.'}</p><a class="button button-light" href={business.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="directions" data-placement="home-location">اعرض الاتجاهات على خرائط جوجل <span aria-hidden="true">↗</span></a></div>
+      <div class="location-art" role="img" aria-label="رسم زخرفي لموقع على الخريطة"><div class="map-line line-a"></div><div class="map-line line-b"></div><div class="map-line line-c"></div><div class="map-pin"><span></span></div><small>تبوك · المملكة العربية السعودية</small></div>
+    </div>
+  </section>
+
+  <section class="section bottom-cta-section"><div class="container bottom-cta"><span class="overline">خلينا نبدأ</span><h2>عندك جهاز محتاج فحص؟</h2><p>شوف صفحات الخدمات أو اطّلع على بيانات التواصل والعنوان.</p><ContactActions placement="home-bottom" /></div></section>
+</MainLayout>

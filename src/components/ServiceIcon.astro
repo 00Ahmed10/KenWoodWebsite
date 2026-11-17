@@ -1,0 +1,10 @@
+---
+import type { ServiceIcon as IconName } from '../data/services';
+interface Props { icon: IconName; size?: number }
+const { icon, size = 70 } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {icon === 'blender' && <><path d="M32 16h30l-4 37H36L32 16Z"/><path d="M33 16h28M38 53h18l5 9H33l5-9ZM34 62h27l4 16H30l4-16ZM30 78h35M41 25h12M46 27v14M59 29h8v15h-7"/><circle cx="48" cy="70" r="3"/></>}
+  {icon === 'coffee' && <><path d="M24 22h48v50H24V22ZM32 31h32M35 41h14M57 41h6M40 53h18M38 60h22M36 72h25M30 78h36"/><circle cx="35" cy="36" r="2"/><path d="M59 22v-8M44 18h14M69 43h8v16h-5M39 53v4M59 53v4"/></>}
+  {icon === 'mixer' && <><path d="M22 56h54l-5 20H28l-6-20ZM28 56V43c0-16 7-27 25-27h4c10 0 17 7 17 16v4H52M45 36h31M38 56l6-20M36 76v5h30v-5"/><circle cx="61" cy="26" r="3"/><path d="M52 36v11M65 36v11M46 47h25"/></>}
+</svg>

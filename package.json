@@ -1,0 +1,30 @@
+{
+  "name": "kenwoodwebsite-astro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0",
+    "check": "astro check",
+    "check:launch": "node scripts/check-launch.mjs",
+    "prebuild": "node scripts/prebuild.mjs",
+    "check:content": "node scripts/content-audit.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.0",
+    "@fontsource/ibm-plex-sans-arabic": "^5.2.0",
+    "astro": "^5.16.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@tailwindcss/vite": "^4.1.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "5.9.3",
+    "vite": "^6.3.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
