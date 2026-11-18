@@ -1,16 +1,21 @@
 ---
 import type { Service } from '../data/services';
 import { servicePath } from '../data/services';
-import ServiceIcon from './ServiceIcon.astro';
 interface Props { service: Service; index?: number }
 const { service, index = 0 } = Astro.props;
+const image = service.image?.trim();
 ---
-<a class="service-card" href={servicePath(service.slug)} aria-label={`تفاصيل ${service.shortTitle}`}>
-  <span class:list={['service-card-art', `art-${index % 3}`]}><ServiceIcon icon={service.icon} /></span>
-  <span class="service-card-content">
-    <span class="service-tag">خدمات الأجهزة المنزلية</span>
-    <strong>{service.shortTitle}</strong>
-    <span>{service.excerpt}</span>
-    <span class="service-card-link">استكشف التفاصيل <span aria-hidden="true">←</span></span>
-  </span>
-</a>
+<article class="service-card">
+  <a class="service-card-main" href={servicePath(service.slug)} aria-label={`اعرف تفاصيل ${service.shortTitle}`}>
+    <span class="service-card-media">
+      {image ? <img src={image} alt={service.imageAlt || service.shortTitle} loading="lazy" decoding="async" width="420" height="280" /> : <span class="service-placeholder" aria-hidden="true"><strong>{service.shortTitle}</strong></span>}
+      <span class="service-card-number" dir="ltr">{String(index + 1).padStart(2, '0')}</span>
+    </span>
+    <span class="service-card-content">
+      <span class="service-tag">صيانة الأجهزة · تبوك</span>
+      <strong>{service.shortTitle}</strong>
+      <span class="service-summary">{service.excerpt}</span>
+      <span class="service-card-link">استعرض الخدمة والأعطال <span aria-hidden="true">←</span></span>
+    </span>
+  </a>
+</article>

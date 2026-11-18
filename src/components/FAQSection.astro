@@ -1,0 +1,13 @@
+---
+export type FAQ = { question: string; answer: string };
+interface Props { title?: string; eyebrow?: string; items: FAQ[]; intro?: string; id?: string }
+const { title = 'أسئلة شائعة', eyebrow = 'معلومات تهمك', items, intro, id } = Astro.props;
+---
+<section class="section faq-section" aria-labelledby={id ? `${id}-title` : undefined} id={id}>
+  <div class="container faq-container">
+    <span class="overline">{eyebrow}</span>
+    <h2 id={id ? `${id}-title` : undefined}>{title}</h2>
+    {intro && <p class="faq-intro">{intro}</p>}
+    {items.map((item) => <details class="faq-item"><summary>{item.question}<span aria-hidden="true">＋</span></summary><p>{item.answer}</p></details>)}
+  </div>
+</section>

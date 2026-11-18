@@ -1,8 +1,33 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+import ContactActions from '../components/ContactActions.astro';
+import BusinessHours from '../components/BusinessHours.astro';
+import FAQSection from '../components/FAQSection.astro';
 import { business, displayedName } from '../data/business';
+const faqs = [
+  { question: "هل أقدر أزور المركز لو أنا جاي من حي مختلف في تبوك؟", answer: "مقر المركز في المنشية القديمة بتبوك، ويمكن الوصول إليه من زر الاتجاهات. تأكد من إمكانية استقبال جهازك قبل التحرك، خصوصًا إن كان كبير الحجم." },
+  { question: "هل يوجد استلام وتوصيل أو زيارة صيانة منزلية؟", answer: "هذه الخدمات غير مؤكدة في بيانات الموقع. اسأل المركز مباشرة عن إمكانية الزيارة أو الاستلام والتوصيل، وأي رسوم أو شروط متعلقة بها." },
+  { question: "هل يمكن إرسال جهاز للمركز من خارج تبوك؟", answer: "لا تتوفر لدينا معلومات مؤكدة عن استقبال الأجهزة بالشحن أو من خارج المدينة. تواصل مع المركز أولًا لمعرفة الخيارات المتاحة قبل إرسال أي جهاز." },
+  ];
 ---
-<MainLayout title={`مناطق الخدمة في تبوك | ${displayedName}`} description="معلومات عن موقع مركز صيانة الأجهزة في تبوك، مع توضيح نطاق تقديم الخدمات بعد اعتماد تفاصيل المركز." breadcrumbs={[{name:'الرئيسية',path:'/'},{name:'مناطق الخدمة',path:'/service-areas/'}]} noindex={!business.serviceAreasVerified}>
-  <section class="page-banner section"><div class="container"><nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>مناطق الخدمة</span></nav><span class="overline">التغطية الجغرافية</span><h1>موقعنا في <em>تبوك</em></h1><p>يشير رابط الخرائط إلى مركز موجود في تبوك. نطاق استقبال الأجهزة وخدمة الأحياء والزيارات المنزلية يحتاج إلى تأكيد مباشر من صاحب المركز.</p></div></section>
-  <section class="section"><div class="container narrow-content"><div class="notice-card"><h2>هل يقدم المركز الخدمة في حيك؟</h2><p>لن ننشر قائمة أحياء أو وعودًا بالزيارات المنزلية من دون تحقق. استفسر عن إمكانية استقبال الجهاز أو تقديم الخدمة في موقعك.</p><a class="button button-primary" href={business.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="directions" data-placement="service-areas">افتح موقع المركز على الخرائط ↗</a></div></div></section>
+<MainLayout title={`عنوان مركز الصيانة في تبوك ومناطق الخدمة | ${displayedName}`} description="مكان مركز صيانة كينوود - براون في المنشية القديمة بتبوك، مع الاتجاهات ومواعيد استقبال الأجهزة وكيفية الاستفسار عن نطاق الخدمة." breadcrumbs={[{name:'الرئيسية',path:'/'},{name:'مناطق الخدمة',path:'/service-areas/'}]} noindex={!business.serviceAreasVerified}>
+  <section class="page-banner section"><div class="container">
+    <nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>مناطق الخدمة</span></nav>
+    <span class="overline">مكاننا في تبوك</span><h1>عنوان المركز <em>والوصول إلينا</em></h1>
+    <p>الموقع المعروف للمركز في المنشية القديمة. اعرف طريق الوصول، واستفسر عن خدمة جهازك قبل ما تتحرك.</p>
+  </div></section>
+  <section class="section"><div class="container area-feature-layout">
+    <div class="area-feature-copy">
+      <span class="overline">العنوان</span><h2>مركز الصيانة في المنشية القديمة</h2>
+      <p>{business.addressVerified ? business.address : 'تبوك، المملكة العربية السعودية'}</p>
+      <div class="area-feature-actions">
+        <a class="button button-primary" href={business.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="directions" data-placement="service-areas">افتح الاتجاهات على خرائط جوجل <span aria-hidden="true">←</span></a>
+        <ContactActions placement="service-areas" showWhatsApp={false}/>
+      </div>
+      <p class="area-service-note">المعلومات هنا تخص مقر المركز فقط؛ نطاق الزيارات المنزلية أو الاستلام والتوصيل يحتاج استفسارًا مباشرًا.</p>
+    </div>
+    <figure class="area-feature-figure"><img src="/images/center/exterior-day-illustration.webp" alt="صورة معالجة لواجهة مركز الصيانة في تبوك" loading="lazy" decoding="async" width="1400" height="788"/><figcaption>صورة توضيحية معالجة للواجهة · موقع الوصول الدقيق في خرائط جوجل</figcaption></figure>
+  </div></section>
+  <section class="section area-hours-section"><div class="container area-hours-layout"><div><span class="overline">خطط لزيارتك</span><h2>مواعيد استقبال الأجهزة</h2><p>المواعيد المعروضة تخص مقر المركز. لو محتاج تتأكد من إمكانية فحص جهاز معين، تواصل معنا قبل الحضور.</p><a class="text-link" href="/services/">تعرّف على أنواع الأجهزة <span aria-hidden="true">←</span></a></div><div class="area-hours-card"><BusinessHours /></div></div></section>
+  <FAQSection title="أسئلة عن مكان المركز ونطاق الخدمة" eyebrow="معلومات الوصول" items={faqs} id="areas-faq" />
 </MainLayout>

@@ -1,62 +1,84 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import HeroArt from '../components/HeroArt.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ContactActions from '../components/ContactActions.astro';
+import FAQSection from '../components/FAQSection.astro';
+import BusinessHours from '../components/BusinessHours.astro';
 import { services } from '../data/services';
-import { business, displayedName } from '../data/business';
+import { business, displayedName, canCall, callHref } from '../data/business';
 ---
-<MainLayout title={`مركز صيانة كينوود - براون في تبوك | ${displayedName}`} description="مركز صيانة كينوود - براون في تبوك، المنشية القديمة مقابل سوق الطيور. اطّلع على معلومات المركز وصفحات الأجهزة واتصل أو احصل على الاتجاهات عبر خرائط جوجل.">
-  <section class="hero section">
+<MainLayout title={`مركز صيانة كينوود - براون في تبوك | ${displayedName}`} description="مركز صيانة كينوود - براون في تبوك. تعرف على فئات الأجهزة وموقع المركز في المنشية القديمة وطرق الاتصال والاتجاهات.">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> مركز صيانة كينوود - براون في تبوك</div>
-        <h1>أجهزتك تستحق <em>عناية أدق.</em><br />وتواصلك يستحق أن يكون أسهل.</h1>
-        <p class="hero-description">اعرف مكان مركز صيانة كينوود - براون في تبوك، واطّلع على فئات الأجهزة ومعلومات التواصل، واتصل للاستفسار عن إمكانية فحص جهازك قبل الزيارة.</p>
-        <ContactActions placement="hero" />
-        <div class="hero-meta"><span><b>01</b> خدمات محددة لكل نوع جهاز</span><span><b>02</b> عنوان واضح في تبوك</span></div>
+        <span class="eyebrow">مركز صيانة أجهزة منزلية في تبوك</span>
+        <h1 id="hero-title">صيانة أجهزتك تبدأ <em>بالتواصل الصحيح.</em></h1>
+        <p class="hero-description">لديك جهاز يحتاج إلى فحص؟ تعرّف على فئات الصيانة وموقع المركز في تبوك، وتواصل معنا للاستفسار عن الخدمة قبل الزيارة.</p>
+        <ContactActions placement="hero" showWhatsApp={true} />
+        <div class="hero-note"><span aria-hidden="true">●</span> موقع المركز في المنشية القديمة، تبوك <a href={business.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="directions" data-placement="hero">الاتجاهات ↗</a></div>
       </div>
-      <HeroArt />
+      <figure class="hero-media">
+        <img src="/images/team/technician-illustration.webp" alt="تصميم توضيحي لفني يعمل على صيانة ماكينة قهوة" width="980" height="1029" fetchpriority="high" decoding="async" />
+        <figcaption>صورة توضيحية لخدمات الصيانة · ليست صورة لأحد فنيي المركز</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="intro-strip" aria-label="مزايا تصفح الموقع">
-    <div class="container strip-grid">
-      <div><span class="strip-icon">✧</span><div><strong>خدمات مرتبة</strong><small>اعرف تفاصيل كل فئة من الأجهزة</small></div></div>
-      <div><span class="strip-icon">⌁</span><div><strong>خطوات بسيطة</strong><small>حدد جهازك واستفسر عن الخدمة</small></div></div>
-      <div><span class="strip-icon">◎</span><div><strong>موقع معلوم</strong><small>اتجاهات واضحة إلى المركز</small></div></div>
-    </div>
-  </section>
-
-  <section class="section section-services" id="services">
+  <section class="section section-services reveal-on-scroll" id="services">
     <div class="container">
       <div class="section-top">
-        <div><span class="overline">خدمات الصيانة</span><h2>اختر نوع <span>جهازك</span></h2><p>صفحات تعريفية أولية لفئات الصيانة المقترحة. يتم اعتماد القائمة النهائية من صاحب المركز قبل الإطلاق.</p></div>
-        <a class="text-link" href="/services/">استعرض جميع الخدمات <span aria-hidden="true">←</span></a>
+        <div><span class="overline">الخدمات</span><h2>اختر نوع الجهاز</h2><p>من أجهزة المطبخ والقهوة إلى الشاشات والأجهزة الإلكترونية؛ اختر فئة الجهاز واطّلع على تفاصيل الصيانة والأعطال الشائعة.</p></div>
+        <a class="text-link" href="/services/">عرض جميع الخدمات والأجهزة <span aria-hidden="true">←</span></a>
       </div>
-      <div class="services-grid">
-        {services.map((service, index) => <ServiceCard service={service} index={index} />)}
-      </div>
+      <div class="services-grid">{services.slice(0, 6).map((service, index) => <ServiceCard service={service} index={index} />)}</div>
     </div>
   </section>
 
-  <section class="section steps-section">
+  <section class="section steps-section reveal-on-scroll">
     <div class="container steps-grid">
-      <div class="steps-lead"><span class="overline">ببساطة ووضوح</span><h2>كيف تبدأ الاستفسار <span>عن الصيانة؟</span></h2><p>مش لازم تعرف سبب العطل بالتحديد. يكفي تجهيز بعض المعلومات عن جهازك لبدء استفسار واضح.</p><a href="/contact/" class="text-link">اطّلع على وسائل التواصل <span aria-hidden="true">←</span></a></div>
+      <div class="steps-lead"><span class="overline">قبل الزيارة</span><h2>كيف تستفسر عن صيانة جهازك؟</h2><p>ثلاث معلومات بسيطة تساعد فريق المركز على فهم طلبك وتوضيح الخطوة التالية.</p><a class="text-link" href="/contact/">بيانات التواصل <span aria-hidden="true">←</span></a></div>
       <ol class="steps-list">
-        <li><span>01</span><div><h3>حدّد الجهاز</h3><p>جهّز اسم الجهاز والماركة والموديل إن أمكن.</p></div></li>
-        <li><span>02</span><div><h3>صف المشكلة</h3><p>دوّن العطل أو السلوك غير المعتاد، من غير محاولة تفكيك الجهاز.</p></div></li>
-        <li><span>03</span><div><h3>تواصل قبل الزيارة</h3><p>تأكد من توفر الخدمة ومواعيد استقبال الجهاز.</p></div></li>
+        <li><span dir="ltr">01</span><div><h3>جهّز بيانات الجهاز</h3><p>نوع الجهاز والماركة والموديل، إن وُجد.</p></div></li>
+        <li><span dir="ltr">02</span><div><h3>اشرح المشكلة باختصار</h3><p>متى يظهر العطل؟ وماذا يحدث عند تشغيل الجهاز؟</p></div></li>
+        <li><span dir="ltr">03</span><div><h3>تواصل قبل الحضور</h3><p>اسأل عن توفر الخدمة ومواعيد استقبال الأجهزة.</p></div></li>
       </ol>
     </div>
   </section>
 
-  <section class="section location-section">
-    <div class="container location-box">
-      <div class="location-copy"><span class="overline light">العنوان والاتجاهات</span><h2>قريب منك في <span>تبوك</span></h2><p>{business.addressVerified ? business.address : 'المركز في تبوك. يرجى التأكد من العنوان على خرائط جوجل قبل الزيارة.'}</p><a class="button button-light" href={business.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="directions" data-placement="home-location">اعرض الاتجاهات على خرائط جوجل <span aria-hidden="true">↗</span></a></div>
-      <div class="location-art" role="img" aria-label="رسم زخرفي لموقع على الخريطة"><div class="map-line line-a"></div><div class="map-line line-b"></div><div class="map-line line-c"></div><div class="map-pin"><span></span></div><small>تبوك · المملكة العربية السعودية</small></div>
+  <section class="section center-gallery-section reveal-on-scroll" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="section-top">
+        <div><span class="overline">تعرف على موقعنا</span><h2 id="gallery-title">واجهة المركز في تبوك</h2><p>صور تصميمية معالجة بالاعتماد على لقطات من واجهة المركز. للوصول الفعلي استخدم رابط الخرائط.</p></div>
+        <a class="text-link" href="/contact/">بيانات المركز <span aria-hidden="true">←</span></a>
+      </div>
+      <div class="center-gallery">
+        <figure class="center-image center-image-day"><img src="/images/center/exterior-day-illustration.webp" alt="تصور مُحسّن لواجهة مركز الصيانة في النهار" width="1400" height="788" loading="lazy" decoding="async" /><figcaption>واجهة المركز نهارًا · صورة مُعالجة للتوضيح</figcaption></figure>
+        <figure class="center-image center-image-night"><img src="/images/center/exterior-night-illustration.webp" alt="تصور مُحسّن لواجهة مركز الصيانة ليلًا" width="900" height="1200" loading="lazy" decoding="async" /><figcaption>واجهة المركز ليلًا · صورة مُعالجة للتوضيح</figcaption></figure>
+      </div>
     </div>
   </section>
 
-  <section class="section bottom-cta-section"><div class="container bottom-cta"><span class="overline">خلينا نبدأ</span><h2>عندك جهاز محتاج فحص؟</h2><p>شوف صفحات الخدمات أو اطّلع على بيانات التواصل والعنوان.</p><ContactActions placement="home-bottom" /></div></section>
+  <section class="section location-section reveal-on-scroll">
+    <div class="container location-box">
+      <div class="location-copy">
+        <span class="overline light">زورنا في تبوك</span>
+        <h2>موقع واضح. وصول أسهل.</h2>
+        <p>{business.addressVerified ? business.address : 'المنشية القديمة، تبوك، المملكة العربية السعودية'}</p>
+        <a class="button button-light" href={business.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="directions" data-placement="home-location">افتح الاتجاهات على خرائط جوجل <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="location-quick">
+        <span class="location-quick-label">مواعيد الاستقبال</span><BusinessHours compact /><span class="location-quick-label">للاستفسار</span>
+        <h3>عندك سؤال عن جهازك؟</h3>
+        <p>اتصل بالمركز قبل الزيارة للاستفسار عن الطراز والخدمة.</p>
+        {canCall ? <a class="location-phone" href={callHref} data-cta="call" data-placement="home-location"><bdi dir="ltr" class="phone-number">{business.phone.display}</bdi></a> : <a class="location-phone" href="/contact/">بيانات التواصل ←</a>}
+      </div>
+    </div>
+  </section>
+  <FAQSection eyebrow="معلومات سريعة" title="أسئلة قبل زيارة المركز" id="home-faq" items={[
+    { question: "هل أقدر أعرف تكلفة إصلاح جهازي قبل إحضاره؟", answer: "يمكنك إرسال نوع الجهاز والماركة والموديل ووصف العطل على واتساب. التكلفة لا يمكن تأكيدها من الوصف وحده؛ استفسر عن رسوم الفحص والتكلفة التقديرية قبل الموافقة على الإصلاح." },
+    { question: "هل لازم أحجز موعد قبل ما أجيب الجهاز للمركز؟", answer: "الأفضل تتواصل مع المركز قبل الحضور للتأكد من إمكانية استقبال جهازك في اليوم المطلوب، خصوصًا لو الجهاز كبير أو يحتاج ملحقات." },
+    { question: "إيه المعلومات اللي أرسلها على واتساب عشان أعرف إذا كان الجهاز ممكن يتصلح؟", answer: "اذكر نوع الجهاز والماركة والموديل إن وُجد، ووصف ما يحدث عند تشغيله. ويمكن إرسال صورة لملصق الموديل أو رسالة الخطأ؛ التحديد النهائي للعطل قد يحتاج فحصًا." },
+    { question: "هل قطع الغيار متوفرة لكل الأجهزة والماركات؟", answer: "توفر القطع يختلف حسب الجهاز والموديل والعطل. أرسل رقم الموديل واسأل المركز عن التوفر قبل الزيارة." },
+    { question: "هل المركز يفتح يوم الجمعة؟ وما مواعيد العمل؟", answer: "الجمعة مغلق. المواعيد من السبت إلى الخميس: 9:30 صباحًا حتى 12:30 ظهرًا، ومن 5:00 مساءً حتى 11:00 مساءً." },
+  ]} />
 </MainLayout>
