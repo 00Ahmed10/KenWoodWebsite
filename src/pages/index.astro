@@ -6,13 +6,13 @@ import ContactActions from '../components/ContactActions.astro';
 import { services } from '../data/services';
 import { business, displayedName } from '../data/business';
 ---
-<MainLayout title={`صيانة الأجهزة المنزلية في تبوك | ${displayedName}`} description="تعرّف على خدمات صيانة الأجهزة المنزلية في تبوك، وصفحات الصيانة ومعلومات موقع المركز وطرق الاستفسار والتواصل.">
+<MainLayout title={`مركز صيانة كينوود - براون في تبوك | ${displayedName}`} description="مركز صيانة كينوود - براون في تبوك، المنشية القديمة مقابل سوق الطيور. اطّلع على معلومات المركز وصفحات الأجهزة واتصل أو احصل على الاتجاهات عبر خرائط جوجل.">
   <section class="hero section">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> مركز صيانة أجهزة منزلية في تبوك</div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> مركز صيانة كينوود - براون في تبوك</div>
         <h1>أجهزتك تستحق <em>عناية أدق.</em><br />وتواصلك يستحق أن يكون أسهل.</h1>
-        <p class="hero-description">كل المعلومات التي تحتاجها للاستفسار عن صيانة جهازك في مكان واحد: خدمات واضحة، بيانات تواصل مباشرة بعد اعتمادها، وموقع يسهل الوصول إليه.</p>
+        <p class="hero-description">اعرف مكان مركز صيانة كينوود - براون في تبوك، واطّلع على فئات الأجهزة ومعلومات التواصل، واتصل للاستفسار عن إمكانية فحص جهازك قبل الزيارة.</p>
         <ContactActions placement="hero" />
         <div class="hero-meta"><span><b>01</b> خدمات محددة لكل نوع جهاز</span><span><b>02</b> عنوان واضح في تبوك</span></div>
       </div>
@@ -53,7 +53,7 @@ import { business, displayedName } from '../data/business';
 
   <section class="section location-section">
     <div class="container location-box">
-      <div class="location-copy"><span class="overline light">العنوان والاتجاهات</span><h2>قريب منك في <span>تبوك</span></h2><p>{business.addressVerified ? business.address : 'المركز مُدرج في تبوك. تفاصيل العنوان النهائية قيد التحقق مع صاحب النشاط.'}</p><a class="button button-light" href={business.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="directions" data-placement="home-location">اعرض الاتجاهات على خرائط جوجل <span aria-hidden="true">↗</span></a></div>
+      <div class="location-copy"><span class="overline light">العنوان والاتجاهات</span><h2>قريب منك في <span>تبوك</span></h2><p>{business.addressVerified ? business.address : 'المركز في تبوك. يرجى التأكد من العنوان على خرائط جوجل قبل الزيارة.'}</p><a class="button button-light" href={business.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="directions" data-placement="home-location">اعرض الاتجاهات على خرائط جوجل <span aria-hidden="true">↗</span></a></div>
       <div class="location-art" role="img" aria-label="رسم زخرفي لموقع على الخريطة"><div class="map-line line-a"></div><div class="map-line line-b"></div><div class="map-line line-c"></div><div class="map-pin"><span></span></div><small>تبوك · المملكة العربية السعودية</small></div>
     </div>
   </section>
