@@ -1,27 +1,31 @@
 ---
-import { business, displayedName, canCall, callHref } from '../data/business';
+import { business, displayedName, canCall, callHref, canWhatsApp, whatsappHref } from '../data/business';
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="container footer-grid">
     <div class="footer-main">
-      <div class="footer-mark">◈</div>
-      <h2>{displayedName}</h2>
-      <p>معلومات عن خدمات صيانة الأجهزة المنزلية في {business.city}، مع طرق واضحة للاستفسار والوصول إلى الموقع.</p>
+      <div class="footer-brand-row"><img src="/images/brand/kom-mark.webp" alt="" width="64" height="44" decoding="async" /><span class="footer-brand">{displayedName}</span></div>
+      <p>للاستفسار عن فحص الأجهزة المنزلية في تبوك، تواصل معنا أو تفضل بزيارة موقع المركز بعد التأكد من مواعيد الاستقبال.</p>
+      <span class="footer-city">تبوك · المملكة العربية السعودية</span>
     </div>
-    <div>
-      <h3>استكشف الموقع</h3>
+    <div class="footer-links">
+      <h2>روابط الموقع</h2>
       <a href="/services/">الخدمات</a>
       <a href="/about/">من نحن</a>
       <a href="/service-areas/">مناطق الخدمة</a>
-    </div>
-    <div>
-      <h3>روابط مفيدة</h3>
-      <a href="/contact/">التواصل والعنوان</a>
-      <a href={business.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="directions" data-placement="footer">الانتقال إلى خرائط جوجل</a>
-      {canCall && <a href={callHref} data-cta="call" data-placement="footer">{business.phone.display}</a>}
       <a href="/privacy/">سياسة الخصوصية</a>
     </div>
+    <div class="footer-links">
+      <h2>التواصل والموقع</h2>
+      {canCall && <a href={callHref} data-cta="call" data-placement="footer"><bdi dir="ltr" class="phone-number">{business.phone.display}</bdi></a>}
+      {canWhatsApp && <a href={whatsappHref} data-cta="whatsapp" data-placement="footer" target="_blank" rel="noopener noreferrer">محادثة واتساب</a>}
+      <a href={business.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="directions" data-placement="footer">فتح الاتجاهات على الخريطة ↗</a>
+      <a href="/contact/">كل بيانات التواصل</a>
+    </div>
   </div>
-  <div class="container footer-bottom"><span>© {year} {displayedName}. جميع الحقوق محفوظة.</span><span>المعلومات والخدمات خاضعة لتأكيد المركز.</span></div>
+  <div class="container footer-bottom">
+    <span>© {year} {displayedName}</span>
+    <span>معلومات الخدمات تخضع للتأكد من توفرها قبل الزيارة.</span>
+  </div>
 </footer>

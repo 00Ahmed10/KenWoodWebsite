@@ -1,8 +1,12 @@
 ---
-import { canWhatsApp, whatsappHref } from '../data/business';
+import { canWhatsApp, whatsappHref, serviceWhatsAppHref } from '../data/business';
+import { services } from '../data/services';
+const slug = Astro.url.pathname.match(/^\/services\/([^/]+)\/?$/)?.[1];
+const service = services.find((item) => item.slug === slug);
+const contextualHref = service ? serviceWhatsAppHref(service.shortTitle) : whatsappHref;
 ---
 {canWhatsApp && (
-  <a class="float-whatsapp" href={whatsappHref} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-placement="floating" aria-label="التواصل عبر واتساب">
+  <a class="float-whatsapp" href={contextualHref} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-placement="floating" aria-label={service ? `اسأل على واتساب عن ${service.shortTitle}` : "التواصل عبر واتساب"}>
     <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.4 7.5L3 20.6l1.4-5A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M8.5 8.2c-.4.2-.8.8-.8 1.4 0 2.7 3 5.6 5.7 6.1.6.1 1.3-.3 1.6-.8l.3-.8-2.2-1-1 1c-1.3-.6-2.2-1.5-2.8-2.8l1-1-1-2.2-.8.1Z" stroke-linejoin="round"/></svg>
   </a>
 )}

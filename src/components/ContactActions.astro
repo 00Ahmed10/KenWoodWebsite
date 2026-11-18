@@ -1,17 +1,15 @@
 ---
-import { canCall, canWhatsApp, callHref, whatsappHref } from '../data/business';
-interface Props { placement?: string; compact?: boolean }
-const { placement = 'page', compact = false } = Astro.props;
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { canCall, canWhatsApp, callHref, whatsappHref, serviceWhatsAppHref } from '../data/business';
+interface Props { placement?: string; compact?: boolean; serviceTitle?: string; symptom?: string; showWhatsApp?: boolean }
+const { placement = 'page', compact = false, serviceTitle, symptom, showWhatsApp = true } = Astro.props;
+const waLink = serviceTitle ? serviceWhatsAppHref(serviceTitle, symptom) : whatsappHref;
 ---
 <div class:list={['contact-actions', compact && 'compact']}>
-  {canWhatsApp ? (
-    <a class="button button-primary" href={whatsappHref} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-placement={placement}>
-      <span class="dot" aria-hidden="true"></span>تواصل عبر واتساب <span aria-hidden="true">←</span>
-    </a>
-  ) : (
-    <a class="button button-primary" href="/contact/" data-cta="contact" data-placement={placement}>
-      معلومات التواصل <span aria-hidden="true">←</span>
-    </a>
-  )}
-  {canCall && <a class="button button-outline" href={callHref} data-cta="call" data-placement={placement}>اتصل الآن <span aria-hidden="true">↗</span></a>}
+  {showWhatsApp && canWhatsApp && <a class="button button-whatsapp" href={waLink} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-placement={placement} aria-label={serviceTitle ? `اسأل على واتساب عن ${serviceTitle}` : 'التواصل عبر واتساب'}>
+    <WhatsAppIcon size={21} /><span>واتساب</span>
+  </a>}
+  <a class="button button-outline" href={canCall ? callHref : '/contact/'} data-cta={canCall ? 'call' : 'contact'} data-placement={placement}>
+    <span>{canCall ? 'اتصل بالمركز' : 'بيانات التواصل'}</span><span aria-hidden="true">↗</span>
+  </a>
 </div>

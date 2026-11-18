@@ -1,0 +1,25 @@
+---
+import { business, weeklyHours } from '../data/business';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const days = weeklyHours.filter((item) => item.day !== 'Friday');
+const sameSchedule = days.length === 6 && days.every((item) => item.periods.length === 2 && JSON.stringify(item.periods) === JSON.stringify(days[0].periods));
+---
+<div class:list={['business-hours', compact && 'business-hours-compact']}>
+  {business.hoursVerified ? (
+    sameSchedule ? (
+      <>
+        <div class="hours-day-heading"><strong>السبت – الخميس</strong><span>فترتا استقبال يوميًا</span></div>
+        <div class="hours-shifts">
+          <div class="hours-shift"><span>الفترة الصباحية</span><strong dir="rtl">{days[0].periods[0]}</strong></div>
+          <div class="hours-shift"><span>الفترة المسائية</span><strong dir="rtl">{days[0].periods[1]}</strong></div>
+        </div>
+        <div class="hours-friday"><strong>الجمعة</strong><span>مغلق</span></div>
+      </>
+    ) : (
+      <ul class="hours-by-day">{weeklyHours.map((item) => <li><strong>{item.label}</strong><span>{item.periods.length ? item.periods.map((period) => <bdi dir="rtl">{period}</bdi>) : 'مغلق'}</span></li>)}</ul>
+    )
+  ) : (
+    <p>يرجى الاتصال للاستفسار عن مواعيد استقبال الأجهزة قبل الحضور.</p>
+  )}
+</div>

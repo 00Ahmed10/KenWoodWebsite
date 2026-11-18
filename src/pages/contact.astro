@@ -1,13 +1,59 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import BusinessHours from '../components/BusinessHours.astro';
+import FAQSection from '../components/FAQSection.astro';
 import { business, displayedName, canCall, canWhatsApp, callHref, whatsappHref } from '../data/business';
+const faqs = [
+  { question: "هل أقدر أرسل صور الجهاز أو رسالة الخطأ على واتساب؟", answer: "نعم، أرسل نوع الجهاز وماركته ورقم الموديل مع صورة واضحة للمشكلة إن أمكن. لا تشغّل الجهاز من أجل التصوير إذا كان يصدر شررًا أو رائحة احتراق." },
+  { question: "هل لازم أحجز قبل زيارة مركز الصيانة؟", answer: "تواصل مع المركز قبل الحضور للتأكد من قبول فئة جهازك ومواعيد الاستقبال؛ لم يُعلن بالموقع عن نظام حجز إلزامي." },
+  { question: "ما مواعيد المركز؟ وهل يفتح الجمعة؟", answer: "من السبت إلى الخميس: 9:30 صباحًا–12:30 ظهرًا، و5:00 مساءً–11:00 مساءً. الجمعة مغلق." },
+  { question: "فين عنوان المركز بالضبط؟", answer: "في المنشية القديمة بمدينة تبوك، مقابل سوق الطيور وبجوار الشاهين للطيور. افتح رابط خرائط جوجل الموجود في هذه الصفحة للوصول للموقع." },
+  ];
 ---
-<MainLayout title={`اتصل بنا وموقع المركز | ${displayedName}`} description="عنوان ورقم مركز صيانة كينوود - براون في المنشية القديمة بتبوك، مع رابط الاتجاهات على خرائط جوجل والاستفسار عن مواعيد استقبال الأجهزة." breadcrumbs={[{name:'الرئيسية',path:'/'},{name:'اتصل بنا',path:'/contact/'}]}>
-  <section class="page-banner section"><div class="container"><nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>اتصل بنا</span></nav><span class="overline">التواصل والموقع</span><h1>يسعدنا <em>تواصلك</em></h1><p>تواصل مع مركز صيانة كينوود - براون في تبوك، أو افتح موقع المركز على خرائط جوجل للحصول على الاتجاهات. تأكد من مواعيد استقبال الأجهزة قبل الزيارة.</p></div></section>
-  <section class="section"><div class="container contact-grid">
-    <div class="contact-info-card"><span class="contact-symbol">☎</span><h2>الهاتف</h2>{canCall ? <><a class="contact-value" href={callHref} data-cta="call" data-placement="contact">{business.phone.display}</a><small>اضغط للاتصال بالمركز</small></> : <><p class="pending-value">رقم الاتصال قيد التأكيد</p><small>تأكد من رقم المركز قبل الاتصال.</small></>}</div>
-    <div class="contact-info-card"><span class="contact-symbol">◎</span><h2>واتساب</h2>{canWhatsApp ? <><a class="contact-value" href={whatsappHref} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-placement="contact">ابدأ محادثة واتساب ←</a><small>سيتم فتح تطبيق واتساب أو المتصفح.</small></> : <><p class="pending-value">الرقم غير مؤكد</p><small>لا يوجد رقم واتساب مؤكد في إعدادات الموقع حاليًا. يمكن الاتصال بالمركز للاستفسار.</small></>}</div>
-    <div class="contact-info-card"><span class="contact-symbol">⌖</span><h2>الموقع</h2><p class="contact-value">{business.addressVerified ? business.address : 'تبوك، المملكة العربية السعودية'}</p><a href={business.mapsUrl} class="text-link" target="_blank" rel="noopener noreferrer" data-cta="directions" data-placement="contact">اتجاهات خرائط جوجل <span aria-hidden="true">↗</span></a></div>
-  </div></section>
-  <section class="section contact-hours"><div class="container narrow-content"><div class="notice-card"><h2>ساعات العمل</h2>{business.hoursVerified && business.hours.length ? <ul class="hours-list">{business.hours.map((item)=><li><strong>{item.day}</strong><span>{item.opens} – {item.closes}</span></li>)}</ul> : <p>ساعات العمل قيد التأكيد؛ رُصدت اختلافات بين بعض الأدلة العامة. يرجى التحقق قبل الزيارة.</p>}<div class="divider-line"></div><p>خريطة جوجل تفتح في نافذة جديدة. لا نحتاج إلى مفتاح Google Maps API لعرض رابط الاتجاهات.</p></div></div></section>
+<MainLayout title={`تواصل معنا ومواعيد العمل في تبوك | ${displayedName}`} description="رقم واتساب مركز صيانة كينوود - براون في تبوك، مواعيد العمل على فترتين، عنوان المركز ورابط الاتجاهات على خرائط جوجل." breadcrumbs={[{name:'الرئيسية',path:'/'},{name:'تواصل معنا',path:'/contact/'}]}>
+  <section class="page-banner section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>تواصل معنا</span></nav>
+      <span class="overline">التواصل ومواعيد العمل</span>
+      <h1>تواصل مع مركز الصيانة <em>في تبوك</em></h1>
+      <p>استفسر عن جهازك، تعرّف على مواعيد استقبال الأجهزة، أو افتح الاتجاهات للوصول للمركز مباشرة.</p>
+    </div>
+  </section>
+  <section class="section contact-section">
+    <div class="container contact-layout">
+      <div class="contact-main">
+        <span class="overline">طرق التواصل</span><h2>اختار الطريقة الأنسب لك</h2>
+        <div class="contact-methods">
+          {canWhatsApp && <div class="contact-method contact-method-whatsapp">
+            <div class="method-heading"><span class="method-icon" aria-hidden="true"><WhatsAppIcon size={21}/></span><h3>واتساب المركز</h3></div>
+            <p>أرسل نوع الجهاز وموديله ووصف العطل في رسالة واحدة.</p>
+            <a class="button button-whatsapp" href={whatsappHref} data-cta="whatsapp" data-placement="contact" target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={21}/> <span>فتح واتساب</span></a>
+          </div>}
+          <div class="contact-method">
+            <div class="method-heading"><span class="method-icon" aria-hidden="true">☎</span><h3>الاتصال الهاتفي</h3></div>
+            {canCall ? <><a class="method-value" href={callHref} data-cta="call" data-placement="contact"><bdi class="phone-number" dir="ltr">{business.phone.display}</bdi></a><p>اضغط على الرقم للاتصال بالمركز.</p></> : <p>رقم الهاتف قيد التحديث.</p>}
+          </div>
+          <div class="contact-method">
+            <div class="method-heading"><span class="method-icon" aria-hidden="true">⌖</span><h3>العنوان والاتجاهات</h3></div>
+            <p class="address-text">{business.addressVerified ? business.address : 'تبوك، المملكة العربية السعودية'}</p>
+            <a class="text-link" href={business.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="directions" data-placement="contact">اعرض الاتجاهات على خرائط جوجل <span aria-hidden="true">←</span></a>
+          </div>
+        </div>
+      </div>
+      <aside class="contact-aside">
+        <span class="overline light">موعد زيارتك</span><h2>مواعيد استقبال الأجهزة</h2>
+        <BusinessHours />
+        <div class="aside-divider"></div>
+        <h3>قبل ما تتواصل</h3><p>جهّز اسم الجهاز والماركة والموديل، مع وصف مختصر للعطل. ده بيساعدنا نفهم استفسارك بشكل أوضح.</p>
+      </aside>
+    </div>
+  </section>
+  <section class="section contact-photo-section reveal-on-scroll">
+    <div class="container contact-photo-layout">
+      <figure><img src="/images/center/exterior-day-illustration.webp" alt="تصور مُعالج لواجهة المركز نهارًا" width="1400" height="788" loading="lazy" decoding="async" /><figcaption>صورة معالجة للتوضيح؛ يُرجى الاعتماد على خريطة جوجل للوصول للمركز.</figcaption></figure>
+      <div><span class="overline">موقعنا</span><h2>تعالنا في المنشية القديمة</h2><p>تقدر تستخدم رابط خرائط جوجل لمعرفة المكان بدقة قبل الزيارة.</p><a class="button button-primary" href={business.mapsUrl} target="_blank" rel="noopener noreferrer" data-cta="directions" data-placement="contact-photo">افتح الاتجاهات على خرائط جوجل <span aria-hidden="true">←</span></a></div>
+    </div>
+  </section>
+  <FAQSection title="أسئلة شائعة عن التواصل والزيارة" items={faqs} eyebrow="قبل ما تزورنا" id="contact-faq" />
 </MainLayout>
