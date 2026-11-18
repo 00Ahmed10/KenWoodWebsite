@@ -1,124 +1,86 @@
-# KenWoodWebsite — موقع صيانة عربي RTL / Astro
+enwood Official Maintenance
+Website Project | Tabuk, Saudi Arabia
 
-مشروع موقع خدمات متعدد الصفحات، ثابت (Static) ومهيّأ لمحركات البحث المحلي في تبوك. لا يستخدم نظام تسجيل دخول، أو قاعدة بيانات، أو Backend في نسخته الأولى.
+This is the reference README for the Kenwood Official Maintenance website, an Arabic-language website that presents appliance maintenance services and helps customers contact or locate the service center in Tabuk. It also explains how to document, back up, and restore the published website.
+Documentation status: The project owner reported that the website is published through GitHub and Cloudflare. The final repository and Cloudflare deployment settings have not been inspected while preparing this document. Details that require verification are marked TBD rather than assumed.
 
-> **مهم:** هذا المشروع نسخة تطويرية، وليس موقعًا جاهزًا للنشر العام بدون اعتماد صاحب النشاط. اسم المركز والخدمات والعنوان ورقم الهاتف وواتساب **غير مؤكدة** بعد. كل الصفحات `noindex` تلقائيًا حتى يتأكد المحتوى ويُسمح بالإطلاق.
+Business Information
+Item	Details
+Project business name	Kenwood Official Maintenance (كينوود الرسمية للصيانة)
+Primary service area	Tabuk, Saudi Arabia
+Website language	Arabic (right-to-left / RTL)
+Target customers	Individuals, cafes, and restaurants
+Phone	0598883393
+International phone	+966598883393
+Address	Tabuk, Old Al-Manshiyah, Main Street, opposite the Bird Market, next to Al-Shaheen Birds
+Google Maps	https://maps.app.goo.gl/w2aeougJH1yCDqzJ9
 
-## المتطلبات
 
-- Node.js 22 أو Node.js 20.19+، وnpm.
-- Git وVS Code (اختياري، لكنهما المسار المقترح).
+The name above is the project owner's chosen business name. The name alone does not establish official authorization by a manufacturer or any other company.
+Website Goals and Scope
+- Present the center's maintenance services and service categories clearly and consistently.
+- Make it easy for visitors to contact the center or get directions through Google Maps.
+- Explain that customers can bring devices to the service center or arrange pickup and delivery. Fees, coverage areas, and availability must be confirmed directly with the center.
+- Support an initial inquiry that includes the problem description, device type, brand, and model. Customers may share photos or videos through an approved communication channel. A final technical assessment is made after inspection.
+- Improve the business's local visibility for relevant maintenance searches in Tabuk through useful content and appropriate SEO practices.
+Service categories mentioned in the planning documents include coffee machines and cafe/restaurant equipment, electrical and kitchen appliances, ovens and microwaves, vacuum cleaners and heaters, displays and gaming devices, and cameras. Check the published code and approved content to identify which pages and services are actually live.
 
-## التشغيل المحلي
+Outside the agreed scope of the basic version: customer databases, user accounts, online payments, automated confirmed bookings, repair tracking, and employee dashboards. Do not describe these as existing features unless they have actually been implemented and approved.
+Project Links and Deployment Status
+Item	Value
+GitHub repository	TBD - insert the verified repository URL
+Production branch	TBD - confirm in Cloudflare Deployments
+Live website	TBD - insert the actual production URL
+Deployment platform	Cloudflare (Pages or Workers: TBD)
+Latest production commit	TBD - use the SHA shown by Cloudflare
+Last successful production deployment	TBD
+Framework / package manager	TBD - inspect the repository
+Build command / output directory	TBD - copy the actual Cloudflare settings
 
-```bash
-npm install
-cp .env.example .env
-npm run dev
-```
 
-افتح `http://localhost:4321`. يمكن العمل محليًا مع `PUBLIC_SITE_LIVE=false`.
+Do not assume that the latest commit on GitHub is the version currently online. Use the commit SHA from the latest successful Cloudflare production deployment to identify the exact published version.
 
-```bash
-npm run check:content # فحص بنية الخدمات وملفات المشروع
-npm run check       # فحص Astro/TypeScript
-npm run build       # إنتاج HTML وCSS وJS في dist/
-npm run preview     # معاينة الإنتاج المحلي
-```
-
-**تنويه الاختبارات:** إذا استلمت هذا الملف دون مجلد `node_modules`، يلزم تنفيذ `npm install` قبل أوامر `check` و`build`.
-
-## تصميم الصفحات
-
-| الرابط | المحتوى |
-|---|---|
-| `/` | الصفحة الرئيسية — التعريف بالخدمات وCTA والعنوان |
-| `/services/` | قائمة فئات الخدمات |
-| `/services/blender-repair/` | صفحة الخلاطات — مسودة |
-| `/services/stand-mixer-repair/` | صفحة العجانات — مسودة |
-| `/services/coffee-machine-repair/` | صفحة ماكينات القهوة — مسودة |
-| `/about/` | نبذة المركز — دون ادعاءات غير موثقة |
-| `/service-areas/` | نطاق الخدمة — بعد اعتماده |
-| `/contact/` | الهاتف/واتساب/خرائط جوجل |
-| `/privacy/` | نص خصوصية أولي يُراجع قبل الإطلاق |
-| `/404/` | صفحة خطأ مخصصة (ملف 404.html) |
-
-## تعديل معلومات المركز
-
-1. افتح `src/data/business.json`.
-2. عدّل `workingName`, `address`, `phone`, `whatsapp`, `hours`, `serviceAreas` وفق وثائق وتأكيد صاحب المركز.
-3. اجعل رايات التحقق (`nameVerified`, `addressVerified`, `phone.verified`, `whatsapp.verified`, `mapVerified`, `serviceAreasVerified`) **true فقط بعد التأكيد**. `brandAuthorizationConfirmed` لا يعني تلقائيًا أن النشاط معتمد إلا إذا وُجد إثبات مكتوب.
-4. بعد الموافقة على الموقع، عدّل `businessApproval` إلى `true`.
-5. لا تعدّل نصوص SEO لتوحي بأن المركز تابع لعلامة تجارية أو مركز معتمد دون مستندات.
-
-زر الاتصال `tel:` يظهر فقط عند تأكيد رقم الهاتف. زر واتساب `wa.me` يظهر فقط بعد إدخال رقم صالح بصيغة دولية (`9665xxxxxxxx`) وتأكيده. زر الاتجاهات يستعمل رابط خرائط جوجل الذي قدّمه العميل، ويجب التحقق من تطابقه مع المركز.
-
-## إضافة صفحة خدمة جديدة
-
-أضف عنصرًا إلى مصفوفة `services` في `src/data/services.json`، ويشمل:
-
-- `slug`, `title`, `shortTitle`, `excerpt`, `intro`, `seoTitle`, `metaDescription`
-- `symptoms` (أمثلة للمشكلات، لا تمثل وعودًا بالإصلاح)
-- `questions` (أسئلة وأجوبة خاصة بالخدمة)
-- `icon` من أنواع الأيقونات المدعومة في `ServiceIcon.astro`، و`approved: true` **بعد الموافقة**.
-
-سيولد Astro الصفحة آليًا عبر `src/pages/services/[slug].astro`، وتظهر بطاقة الخدمة في الصفحة الرئيسية وصفحة الخدمات. لا يلزم Backend أو CRUD API، فالتعديل يتم من Git.
-
-## التحقق من الإطلاق وإعدادات SEO
-
-ملف `.env` في بيئة الإنتاج:
-
-```env
-PUBLIC_SITE_URL=https://your-real-domain.sa
-PUBLIC_SITE_LIVE=true
-```
-
-شغّل:
-
-```bash
-npm run check:launch
-npm run check
-npm run build
-```
-
-تتحقق سكربتات الإطلاق من الموافقات الأساسية، ويُمنع `npm run build` بوضع Live إذا كانت بعض الشروط غير مستوفاة. **لكن هذا فحص تقني للحقول فقط** ولا يغني عن فحص الصور، والحقوق، والروابط، والقانون أو الموافقة البشرية.
-
-- `SEOHead.astro`: Title / Meta Description / Canonical / Open Graph / noindex.
-- `src/pages/robots.txt.ts`: يمنع الزحف في النسخة التجريبية ويسمح به بعد الاعتماد.
-- `@astrojs/sitemap`: يولد `/sitemap-index.xml` عند البناء، والرابط النهائي يعتمد على `PUBLIC_SITE_URL`.
-- `LocalBusiness` و`BreadcrumbList` JSON-LD: لا يتم إظهار بيانات النشاط المنظمة إلا بعد موافقة صاحب المركز والتحقق من المعلومات.
-- لا توجد تقييمات نجوم ملفقة، ولا صور من خرائط جوجل تم نسخها أو كشطها.
-
-> قد لا تعرض جوجل عنوان الصفحة أو بيانات Schema كما توقعنا. لا يوجد ضمان لترتيب أو نتائج غنية.
-
-## النشر
-
-- **Cloudflare Pages (المسار المقترح):** اربط GitHub، واختر Astro، ثم Build command: `npm run build`، Output: `dist`. أضف متغيرات الإنتاج وصِل الدومين من إعدادات Cloudflare. التحديث عبر `git push`.
-- **Cloudflare Workers (اختياري):** موقع Static يمكن استضافته كأصول Workers من خلال نسخ `wrangler.example.jsonc` إلى `wrangler.jsonc` وتشغيل `npx wrangler deploy` بعد البناء. لا يلزم Adapter طالما لا توجد صفحات SSR/APIs.
-- **Hostinger:** ارفع **محتوى** مجلد `dist/` إلى `public_html/` في خطة استضافة تقبل رفع ملفات HTML الثابتة، ثم فعّل HTTPS واضبط الدومين. Cloudflare `_headers` لا يضبط ترويسات Apache على Hostinger تلقائيًا.
-
-راجع `docs/DEPLOYMENT.md` للخطوات التفصيلية.
-
-## أمان وخصوصية
-
-- لا يتم تخزين أو معالجة بيانات أشخاص أو كلمات مرور.
-- لا توجد نماذج بيانات أو اتصالات API للحفظ في الإصدار الحالي.
-- لا يتم تحميل GA4 افتراضيًا؛ هناك حدث محلي باسم `site:contact-click` يمكن ربطه بمزوّد القياس لاحقًا بعد تنفيذ سياسة الخصوصية والمتطلبات المطبقة.
-- روابط خارجية تستخدم `rel="noopener noreferrer"`.
-- Cloudflare Pages يدعم ملف `_headers` لترويسات أمان مبدئية. يجب اختبار سياسة CSP بشكل منفصل قبل تفعيلها لتجنب كسر المزايا.
-- حماية إضافية وخطة نسخ احتياطي تُضبط على الحسابات والأصول المملوكة لصاحب المشروع.
-
-## ملفات إضافية
-
-- `docs/PROJECT_SPEC.md`: المعمارية، الجمهور، المتطلبات والمخططات النصية.
-- `docs/SEO_PLAN.md`: خطة التهيئة والقياس والبحث المحلي.
-- `docs/DEPLOYMENT.md`: Cloudflare Pages / Workers / Hostinger.
-- `docs/QA_CHECKLIST.md`: شروط التسليم والقبول.
-
-## متى نحتاج Backend؟
-
-فقط عند إضافة حجز حقيقي أو تذاكر أعطال أو حسابات موظفين أو إدارة محتوى من المتصفح. حينها يمكن إضافة Cloudflare Workers (API) وقاعدة بيانات مناسبة وتسجيل دخول مع صلاحيات دون تغيير الهيكل العام للصفحات. لا تضف API أو Authentication أو Docker الآن بلا داعٍ.
-
-## معاينة التصميم دون تثبيت الحزم
-
-ملف `docs/design-preview.html` معاينة ثابتة لتوجه الواجهة، وليس ناتج Astro ولا بديلًا عن بناء المشروع. افتحه في متصفح عادي للمراجعة البصرية.
+Running the Project Locally
+1. Clone the verified GitHub repository:
+   git clone <REPOSITORY_URL>
+2. Open the cloned folder and inspect its README.md, package.json if present, and any other framework-specific configuration files.
+3. Install dependencies and run development/build commands as defined in the actual project scripts. Do not assume the deployed site uses Astro, React, or Next.js simply because one of these technologies appeared in an earlier plan.
+4. Never commit credentials or access tokens to Git or add them to this README. Document environment variable names only, not their secret values.
+Creating the Final Master Backup
+1. In Cloudflare > Project > Deployments, locate the latest successful Production deployment. Record the domain, branch, and commit SHA.
+2. Open the corresponding GitHub repository and branch, and confirm that the deployment commit exists.
+3. Save a source snapshot at the deployed commit. Do not automatically use the latest commit on the branch; it may contain unpublished changes.
+4. Create a Git backup that preserves the available change history, not just the current files.
+5. Back up approved logos, images, and external assets that are not already tracked in Git, subject to their usage rights.
+6. Document the Cloudflare service type, GitHub connection, domain, build settings, routing, redirects, environment variable names, and relevant DNS configuration. Do not put secret values or access tokens into a publicly accessible backup.
+7. Test a preview or restored version, including its routes, images, and contact links, before treating the backup as complete.
+Preserving Git History
+After cloning the correct repository, run these commands from inside it to create a Git bundle containing the refs and objects available locally:
+git fetch --all --tags
+git bundle create ../kenwood-history.bundle --all
+kenwood-history.bundle can help restore the Git history available in the local clone. It does not contain Cloudflare settings or files stored outside the Git repository. Ensure any required branches or tags have been fetched first; some remote references may not be available locally by default.
+Suggested Archive Structure
+Kenwood-Master-Backup/
+├── source-at-production-commit/  # Source files matching the deployed commit
+├── kenwood-history.bundle        # Git history available locally
+├── brand-assets/                 # Approved logo, images, and other brand assets
+├── deployment-notes.md           # Non-secret deployment settings and notes
+├── README.md                     # This document
+└── release-record.md             # Domain, branch, commit SHA, release date
+This is a suggested backup layout, not a verified representation of the live repository's folder structure.
+Version Control and Release Workflow
+- Start new changes from a source version confirmed to match production, while accounting for any unpublished work currently in progress.
+- Use descriptive Git commits. Avoid overwriting other people's work or using force push without a justified reason.
+- Before deploying, review mobile responsiveness, RTL layout, links, images, business details, and service pages.
+- Record each release in release-record.md, including its commit SHA and post-deployment verification results.
+- Keep the previous approved release available for recovery. A rollback should be assessed before execution rather than treated as automatically safe.
+Content and SEO Guidelines
+- Keep the business name, address, and phone number consistent with the Google Business Profile.
+- Focus on services actually offered in Tabuk. Avoid duplicate location pages and exaggerated coverage claims.
+- Do not claim official authorization, warranty terms, genuine parts, fixed prices, or free inspections without verification.
+- Review page title and description metadata, headings, canonical URLs, sitemap, robots directives, and relevant LocalBusiness structured data for the actual production environment.
+- Opening hours and reviews can change. Confirm them with the center before publishing fixed values.
+Earlier Project Documentation
+Previous planning documents include plan.md, design.md, and AGENTS.md. These record requirements, decisions, and proposals; they do not prove that every planned feature or technology has been implemented. Resolve discrepancies by checking the actual code and the project owner's most recent decisions.
+README prepared: November 19, 2026.
+Next action to complete this file: Inspect the actual GitHub repository and the production deployment in Cloudflare, then replace every TBD entry with verified values.
