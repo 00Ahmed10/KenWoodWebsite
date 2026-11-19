@@ -8,8 +8,10 @@ interface Props {
   description: string;
   noindex?: boolean;
   breadcrumbs?: { name: string; path: string }[];
+  isHome?: boolean;
+  service?: { name: string; description: string; path: string };
 }
-const { title, description, noindex, breadcrumbs } = Astro.props;
+const { title, description, noindex, breadcrumbs, isHome, service } = Astro.props;
 const isPreview = import.meta.env.PUBLIC_SITE_LIVE !== 'true';
 ---
 <!doctype html>
@@ -18,7 +20,7 @@ const isPreview = import.meta.env.PUBLIC_SITE_LIVE !== 'true';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <SEOHead title={title} description={description} noindex={noindex} breadcrumbs={breadcrumbs} />
+    <SEOHead title={title} description={description} noindex={noindex} breadcrumbs={breadcrumbs} isHome={isHome} service={service} />
   </head>
   <body>
     <a class="skip-link" href="#main">انتقل إلى المحتوى</a>

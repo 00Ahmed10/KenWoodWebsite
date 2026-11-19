@@ -5,7 +5,7 @@ const links = [
   { label: 'الرئيسية', href: '/' },
   { label: 'الخدمات', href: '/services/' },
   { label: 'من نحن', href: '/about/' },
-  { label: 'مناطق الخدمة', href: '/service-areas/' },
+  { label: 'الموقع والاتجاهات', href: '/service-areas/' },
   { label: 'تواصل معنا', href: '/contact/' },
 ];
 const active = (href: string) => href === '/' ? path === '/' : path.startsWith(href);
@@ -14,7 +14,7 @@ const active = (href: string) => href === '/' ? path === '/' : path.startsWith(h
   <div class="container nav-shell">
     <a class="brand" href="/" aria-label={`${displayedName} — الرئيسية`}>
       <img class="brand-mark" src="/images/brand/kom-mark.webp" width="68" height="45" alt="" decoding="async" />
-      <span class="brand-copy"><strong>{displayedName}</strong><small>خدمات صيانة الأجهزة · تبوك</small></span>
+      <span class="brand-copy"><strong>{displayedName}</strong><small>صيانة الأجهزة في تبوك</small></span>
     </a>
     <nav class="desktop-nav" aria-label="القائمة الرئيسية">
       {links.map((item) => <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>)}
