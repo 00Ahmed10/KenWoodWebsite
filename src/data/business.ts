@@ -60,3 +60,14 @@ export const weeklyHours = arabicDayNames.map(([day, label]) => ({
     .filter((slot) => slot.day === day)
     .map((slot) => `${displayTime(slot.opens)} – ${displayTime(slot.closes)}`),
 }));
+
+/** Always derive the public opening-hours sentence from the same business data as Schema.org. */
+export const hoursSummary = (() => {
+  const open = weeklyHours.filter((day) => day.periods.length);
+  const closed = weeklyHours.filter((day) => !day.periods.length);
+  if (open.length === 6 && closed.length === 1 && closed[0].day === 'Friday' &&
+      open.every((day) => day.periods.join('|') === open[0].periods.join('|'))) {
+    return `من السبت إلى الخميس: ${open[0].periods.join('، ')}. الجمعة مغلق.`;
+  }
+  return weeklyHours.map((day) => `${day.label}: ${day.periods.join('، ') || 'مغلق'}`).join('؛ ');
+})();

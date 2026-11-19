@@ -7,20 +7,20 @@ import { services, serviceCategories } from '../../data/services';
 import { displayedName } from '../../data/business';
 ---
 <MainLayout title={`خدمات صيانة الأجهزة في تبوك | ${displayedName}`} description="استعرض خدمات صيانة أجهزة المطبخ والقهوة والكافيهات والشاشات والبلايستيشن والكاميرات والأجهزة الكهربائية في تبوك، وتواصل مع المركز على واتساب." breadcrumbs={[{name:'الرئيسية',path:'/'},{name:'الخدمات',path:'/services/'}]}>
-  <section class="page-banner section"><div class="container"><nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>الخدمات</span></nav><span class="overline">خدمات المركز في تبوك</span><h1>صيانة الأجهزة <em>بأنواعها</em></h1><p>اختار نوع الجهاز، وبعدها افتح صفحة التفاصيل علشان تشوف الأعطال الشائعة وتستفسر عن خدمتك برسالة واتساب مناسبة.</p><a class="button button-outline" href="#kitchen">تصفح الخدمات <span aria-hidden="true">↓</span></a></div></section>
+  <section class="page-banner section"><div class="container"><nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>الخدمات</span></nav><span class="overline">خدمات المركز في تبوك</span><h1>خدمات صيانة الأجهزة <em>في تبوك</em></h1><p>اختر فئة جهازك للتعرف على الأعطال الشائعة، ثم شارك الماركة والموديل ووصف المشكلة للاستفسار عن إمكانية الفحص.</p><a class="button button-outline" href="#kitchen">تصفح الخدمات <span aria-hidden="true">↓</span></a></div></section>
   <section class="section section-services"><div class="container">
     <nav class="service-category-nav" aria-label="أقسام خدمات الصيانة">{serviceCategories.map((cat) => <a href={`#${cat.id}`}>{cat.name}</a>)}</nav>
     {serviceCategories.map((cat) => <section class="service-category" id={cat.id} aria-label={cat.name}>
-      <div class="section-top"><div><span class="overline">اختار خدمتك</span><h2>{cat.name}</h2></div></div>
+      <div class="section-top"><div><span class="overline">اختر خدمتك</span><h2>{cat.name}</h2></div></div>
       <div class="services-grid">{services.filter((service) => service.category === cat.id).map((service) => <ServiceCard service={service} index={services.indexOf(service)} />)}</div>
     </section>)}
     <p class="illustration-notice">الصور المعروضة للأجهزة توضيحية، وقد تختلف عن الأجهزة الفعلية الموجودة لدى المركز.</p>
-    <div class="services-support"><div><h2>مش لاقي جهازك ضمن القائمة؟</h2><p>تواصل مع المركز واذكر نوع الجهاز والموديل والعطل، حتى لو مش موجود ضمن القائمة.</p></div><ContactActions placement="services-index" showWhatsApp={false} /></div>
+    <div class="services-support"><div><h2>لم تجد نوع جهازك في القائمة؟</h2><p>أرسل اسم الجهاز وماركته وموديله ووصف العطل، لنتحقق من إمكانية استقباله.</p></div><ContactActions placement="services-index" showWhatsApp={false} /></div>
   </div></section>
   <FAQSection eyebrow="اختيار الخدمة" title="أسئلة عن خدمات الصيانة" id="services-faq" items={[
-    { question: "هل أقدر أستفسر عن جهاز من ماركة غير كينوود أو براون؟", answer: "تقدر ترسل نوع الجهاز وماركته ورقم موديله. وجود فئة في القائمة لا يعني توفر صيانة كل الماركات؛ المركز يؤكد إمكانية استقبال الموديل بعد الاطلاع على التفاصيل." },
-    { question: "جهازي ما يشتغل أو يطلع رائحة احتراق؛ أعمل إيه قبل التواصل؟", answer: "إذا ظهرت رائحة احتراق أو شرر أو سخونة غير طبيعية، أوقف تشغيل الجهاز وافصله عن الكهرباء إن كان ذلك آمنًا. لا تحاول فتح الجهاز أو تجربة تشغيله مرة أخرى، ثم أرسل وصف المشكلة للمركز." },
-    { question: "هل أرسل صورة أو فيديو للعطل على واتساب؟", answer: "نعم، صورة واضحة لملصق الموديل أو رسالة الخطأ قد تساعد في فهم الاستفسار. لا تشغّل جهازًا فيه خطر فقط لتصوير فيديو؛ الصور لا تغني عن الفحص عند الحاجة." },
-    { question: "جهازي مش موجود ضمن الخدمات، هل أقدر أسأل عنه؟", answer: "نعم، اذكر اسم الجهاز وماركته وموديله ونوع المشكلة عند الاتصال بالمركز. سيتم توضيح إمكانية الاستقبال بحسب نوع الجهاز، من غير افتراض إن كل الأجهزة قابلة للصيانة." },
+    { question: "هل يمكن الاستفسار عن ماركة أخرى غير كينوود أو براون؟", answer: "نعم، أرسل نوع الجهاز وماركته ورقم موديله. يؤكد المركز إمكانية استقبال الجهاز بعد الاطلاع على التفاصيل؛ فالقائمة لا تعني دعم جميع الموديلات." },
+    { question: "ماذا أفعل إذا توقف الجهاز أو ظهرت رائحة احتراق؟", answer: "إذا ظهرت رائحة احتراق أو شرر أو سخونة غير طبيعية، أوقف تشغيل الجهاز وافصله عن الكهرباء إن كان ذلك آمنًا. لا تحاول فتح الجهاز أو تجربة تشغيله مرة أخرى، ثم أرسل وصف المشكلة للمركز." },
+    { question: "هل تفيد صور الجهاز أو رسالة الخطأ عند الاستفسار؟", answer: "نعم، صورة واضحة لملصق الموديل أو رسالة الخطأ قد تساعد في فهم الاستفسار. لا تشغّل جهازًا فيه خطر فقط لتصوير فيديو؛ الصور لا تغني عن الفحص عند الحاجة." },
+    { question: "هل يمكن الاستفسار عن جهاز غير مذكور ضمن الخدمات؟", answer: "نعم، اذكر اسم الجهاز وماركته وموديله ونوع المشكلة عند الاتصال بالمركز. سيتم توضيح إمكانية الاستقبال بحسب نوع الجهاز، دون افتراض أن جميع الأجهزة قابلة للصيانة." },
   ]} />
 </MainLayout>

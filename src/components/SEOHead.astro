@@ -2,25 +2,30 @@
 import { business, displayedName } from '../data/business';
 
 type Crumb = { name: string; path: string };
+type ServiceMetadata = { name: string; description: string; path: string };
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
   breadcrumbs?: Crumb[];
+  isHome?: boolean;
+  service?: ServiceMetadata;
 }
 
-const { title, description, noindex = false, breadcrumbs = [] } = Astro.props;
+const { title, description, noindex = false, breadcrumbs = [], isHome = false, service } = Astro.props;
 const site = Astro.site ?? new URL('https://example.invalid');
-const canonical = new URL(Astro.url.pathname, site).toString();
+const productionDomain = site.protocol === 'https:' && !['example.invalid', 'localhost'].includes(site.hostname);
 const isLive = import.meta.env.PUBLIC_SITE_LIVE === 'true' && business.businessApproval;
-const indexable = isLive && !noindex;
+const indexable = productionDomain && isLive && !noindex;
+const canonical = new URL(Astro.url.pathname, site).toString();
 const schemas: Record<string, unknown>[] = [];
+const businessId = new URL('/#business', site).toString();
 
 if (indexable && business.nameVerified && business.addressVerified) {
   const localBusiness: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': new URL('/#business', site).toString(),
+    '@id': businessId,
     name: displayedName,
     url: new URL('/', site).toString(),
     address: {
@@ -43,7 +48,29 @@ if (indexable && business.nameVerified && business.addressVerified) {
   }
   schemas.push(localBusiness);
 }
-
+if (indexable && isHome) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': new URL('/#website', site).toString(),
+    name: displayedName,
+    url: new URL('/', site).toString(),
+    inLanguage: 'ar-SA',
+  });
+}
+if (indexable && service) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': new URL(`${service.path}#service`, site).toString(),
+    name: service.name,
+    description: service.description,
+    serviceType: service.name,
+    areaServed: { '@type': 'City', name: business.city },
+    provider: { '@id': businessId },
+    url: new URL(service.path, site).toString(),
+  });
+}
 if (indexable && breadcrumbs.length > 0) {
   schemas.push({
     '@context': 'https://schema.org',
@@ -59,16 +86,17 @@ if (indexable && breadcrumbs.length > 0) {
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta name="robots" content={indexable ? 'index,follow,max-image-preview:large' : 'noindex,nofollow'} />
-<link rel="canonical" href={canonical} />
-<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+<meta name="robots" content={indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow'} />
+{indexable && <link rel="canonical" href={canonical} />}
+{indexable && <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />}
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="ar_SA" />
 <meta property="og:site_name" content={displayedName} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
-<meta property="og:image" content={new URL('/images/og-cover.png', site).toString()} />
+{productionDomain && <meta property="og:url" content={canonical} />}
+{productionDomain && <meta property="og:image" content={new URL('/images/og-cover.png', site).toString()} />}
+<meta property="og:image:alt" content={`خدمات ${displayedName} في تبوك`} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#121923" />
 {schemas.map((schema) => (
